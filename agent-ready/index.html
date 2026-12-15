@@ -1,0 +1,612 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <link rel="icon" href="data:," />
+    <title>Agent-Ready Prompts — Can an AI agent use your website?</title>
+    <meta name="description" content="Five copy-and-paste prompts that test whether an AI agent can open, read and book through your website. From @tech.with.anya." />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Sora:wght@500;600;700;800&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+    <style>
+      :root {
+        --bg: #fdf8f1;
+        --bg-band: #f7ecdd;
+        --surface: #ffffff;
+        --surface-soft: #fdf3e7;
+        --ink: #241a22;
+        --ink-2: #554a52;
+        --muted: #7d7079;
+        --line: #ecdcc8;
+        --line-strong: #dfc9ae;
+        --berry: #8e3a5c;
+        --berry-deep: #732c48;
+        --berry-soft: #f9e8ef;
+        --pink-bg: #f9e8ef;
+        --pink-bg-hover: #f3d3e1;
+        --pink-ink: #732c48;
+        --pink-border: #e0a9c1;
+        --banner-bg: #732c48;
+        --ice: #a9cce3;
+        --ice-deep: #3d6f96;
+        --ice-soft: #e6f0f8;
+        --slot-bg: #dcedf8;
+        --slot-ink: #24506f;
+        --ok: #2e7d4f;
+        --ok-bg: #e4f3ea;
+        --shadow: 0 1px 2px rgba(90, 52, 30, .05), 0 10px 30px -18px rgba(90, 52, 30, .28);
+        --radius: 20px;
+        color-scheme: light;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --bg: #191219;
+          --bg-band: #211722;
+          --surface: #241b26;
+          --surface-soft: #2b2029;
+          --ink: #f7efe9;
+          --ink-2: #d8c9d2;
+          --muted: #ab98a4;
+          --line: #3d2c3a;
+          --line-strong: #51394c;
+          --berry: #d98dab;
+          --berry-deep: #eec2d4;
+          --berry-soft: #3a2231;
+          --pink-bg: #f2c9da;
+          --pink-bg-hover: #eab0c7;
+          --pink-ink: #571f38;
+          --pink-border: #f2c9da;
+          --banner-bg: #8e3a5c;
+          --ice: #a9cce3;
+          --ice-deep: #a9cce3;
+          --ice-soft: #22333f;
+          --slot-bg: #2c4557;
+          --slot-ink: #cfe7f7;
+          --ok: #8fd6ab;
+          --ok-bg: #1e3329;
+          --shadow: 0 1px 2px rgba(0,0,0,.3), 0 12px 32px -18px rgba(0,0,0,.7);
+          color-scheme: dark;
+        }
+      }
+
+      * { box-sizing: border-box; }
+      html { -webkit-text-size-adjust: 100%; }
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--ink);
+        font-family: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+        font-size: 16px;
+        line-height: 1.55;
+        padding-bottom: max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px));
+      }
+      button, [role="button"], select, summary, input:not([type="checkbox"], [type="radio"]) { min-height: 2.25rem; }
+      a { color: var(--berry); }
+      ::selection { background: var(--ice); color: #17303f; }
+
+      .wrap { max-width: 760px; margin: 0 auto; padding: 0 20px; }
+
+      /* ---------- Hero ---------- */
+      .hero {
+        position: relative;
+        overflow: hidden;
+        padding: 48px 0 34px;
+        background:
+          radial-gradient(circle at 88% 8%, var(--ice-soft) 0, transparent 46%),
+          var(--bg);
+      }
+      .hero::before {
+        content: "";
+        position: absolute; inset: 0;
+        background-image: radial-gradient(var(--line-strong) 1.1px, transparent 1.1px);
+        background-size: 22px 22px;
+        opacity: .35;
+        -webkit-mask-image: linear-gradient(to bottom, black 0%, transparent 78%);
+                mask-image: linear-gradient(to bottom, black 0%, transparent 78%);
+        pointer-events: none;
+      }
+      .hero .wrap { position: relative; }
+      h1 {
+        font-family: "Sora", sans-serif;
+        font-size: clamp(2rem, 6.4vw, 3.1rem);
+        line-height: 1.08; font-weight: 800; letter-spacing: -.015em;
+        margin: 0 0 16px; max-width: 15ch;
+      }
+      h1 .accent { color: var(--berry); }
+      .lede { font-size: 1.075rem; color: var(--ink-2); margin: 0 0 26px; max-width: 56ch; }
+      .lede strong { color: var(--ink); }
+
+      .steps { list-style: none; margin: 0 0 28px; padding: 0; display: grid; gap: 10px; }
+      .steps li { display: flex; gap: 12px; align-items: flex-start; font-size: .975rem; color: var(--ink-2); }
+      .steps .n {
+        flex: none; width: 26px; height: 26px; margin-top: 1px;
+        border-radius: 50%; background: var(--berry); color: #fff;
+        font-family: "Sora", sans-serif; font-size: 13px; font-weight: 700;
+        display: grid; place-items: center;
+      }
+      @media (prefers-color-scheme: dark) { .steps .n { color: #241019; background: var(--berry); } }
+      .steps li b { color: var(--ink); font-weight: 600; }
+
+      /* ---------- Site filler ---------- */
+      .filler {
+        background: var(--surface);
+        border: 1px solid var(--line);
+        border-radius: var(--radius);
+        box-shadow: var(--shadow);
+        padding: 18px;
+      }
+      .filler label {
+        display: block; font-family: "Sora", sans-serif; font-weight: 700;
+        font-size: .95rem; margin-bottom: 4px;
+      }
+      .filler p { margin: 0 0 12px; font-size: .9rem; color: var(--muted); }
+      .filler-row { display: flex; gap: 10px; flex-wrap: wrap; }
+      .filler input {
+        flex: 1 1 220px;
+        font: inherit; font-size: 1rem;
+        padding: 12px 14px;
+        border: 1.5px solid var(--line-strong);
+        border-radius: 12px;
+        background: var(--bg);
+        color: var(--ink);
+        min-height: 50px;
+      }
+      .filler input:focus { outline: 3px solid var(--ice); outline-offset: 1px; border-color: var(--ice-deep); }
+      .filler input::placeholder { color: var(--muted); }
+      .filler .status { margin: 10px 0 0; font-size: .875rem; color: var(--muted); min-height: 1.3em; }
+      .filler .status.filled { color: var(--ok); font-weight: 600; }
+
+      .copy-all {
+        margin-top: 14px; width: 100%;
+        display: inline-flex; align-items: center; justify-content: center; gap: 9px;
+        font-family: "Sora", sans-serif; font-weight: 700; font-size: .95rem;
+        padding: 13px 18px; min-height: 50px;
+        border-radius: 12px; cursor: pointer;
+        border: 1.5px solid var(--pink-border); color: var(--pink-ink); background: var(--pink-bg);
+        transition: background .15s ease, color .15s ease;
+      }
+      .copy-all:hover { background: var(--pink-bg-hover); }
+      .copy-all.copied { background: var(--ok-bg); border-color: var(--ok); color: var(--ok); }
+
+      /* ---------- Prompt cards ---------- */
+      main { padding: 36px 0 8px; }
+      .group-head { display: flex; align-items: baseline; gap: 14px; margin: 6px 0 18px; }
+      .group-head h2 {
+        font-family: "Sora", sans-serif; font-size: 1.3rem; font-weight: 700;
+        margin: 0; letter-spacing: -.01em; white-space: nowrap;
+      }
+      .group-head .rule { flex: 1; height: 2px; background: var(--line); border-radius: 2px; }
+      .group-head .count { font-size: .85rem; color: var(--muted); white-space: nowrap; }
+
+      .card {
+        background: var(--surface);
+        border: 1px solid var(--line);
+        border-radius: var(--radius);
+        box-shadow: var(--shadow);
+        padding: 22px 20px 20px;
+        margin-bottom: 18px;
+      }
+      .card-top { display: flex; align-items: flex-start; gap: 14px; margin-bottom: 14px; }
+      .card-num {
+        flex: none;
+        font-family: "Sora", sans-serif; font-weight: 800; font-size: 1.55rem; line-height: 1;
+        color: var(--ice-deep);
+        background: var(--ice-soft);
+        border-radius: 14px;
+        width: 52px; height: 52px; display: grid; place-items: center;
+      }
+      .card.bonus .card-num { color: var(--berry); background: var(--berry-soft); }
+      .card-title { flex: 1; min-width: 0; }
+      .card-title h3 {
+        font-family: "Sora", sans-serif; font-size: 1.22rem; font-weight: 700;
+        margin: 2px 0 3px; letter-spacing: -.01em;
+      }
+      .card-title p { margin: 0; font-size: .92rem; color: var(--muted); }
+      .tag {
+        flex: none; margin-top: 4px;
+        font-size: .72rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase;
+        padding: 5px 10px; border-radius: 999px;
+        background: var(--ice-soft); color: var(--ice-deep);
+        white-space: nowrap;
+      }
+      .tag.bonus { background: var(--berry-soft); color: var(--berry); }
+
+      .prompt-box {
+        background: var(--surface-soft);
+        border: 1px solid var(--line);
+        border-radius: 14px;
+        padding: 16px 16px 15px;
+        margin-bottom: 14px;
+      }
+      .prompt-text {
+        margin: 0;
+        font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+        font-size: .94rem; line-height: 1.65; color: var(--ink);
+        overflow-wrap: break-word;
+      }
+      .site-slot {
+        background: var(--slot-bg); color: var(--slot-ink);
+        border-radius: 6px; padding: 1px 6px;
+        font-weight: 500; white-space: nowrap;
+      }
+      .card-note { margin: -4px 0 14px; font-size: .88rem; color: var(--muted); display: flex; gap: 8px; align-items: flex-start; }
+      .card-note svg { flex: none; margin-top: 2px; }
+
+      .copy-btn {
+        width: 100%;
+        display: inline-flex; align-items: center; justify-content: center; gap: 10px;
+        font-family: "Sora", sans-serif; font-weight: 700; font-size: 1.02rem;
+        padding: 15px 18px; min-height: 56px;
+        border: 1.5px solid var(--pink-border); border-radius: 14px; cursor: pointer;
+        background: var(--pink-bg); color: var(--pink-ink);
+        transition: background .15s ease, transform .1s ease;
+        -webkit-tap-highlight-color: transparent;
+      }
+      .copy-btn:hover { background: var(--pink-bg-hover); }
+      .copy-btn:active { transform: scale(.985); }
+      .copy-btn:focus-visible, .copy-all:focus-visible, a.btn:focus-visible, .vl-btn:focus-visible { outline: 3px solid var(--ice-deep); outline-offset: 2px; }
+      .copy-btn.copied { background: var(--ok); border-color: var(--ok); color: #fff; }
+      .copy-btn svg { flex: none; }
+
+      /* ---------- Reading the answers ---------- */
+      .reading {
+        background: var(--bg-band);
+        border-radius: var(--radius);
+        padding: 24px 22px;
+        margin: 30px 0 8px;
+      }
+      .reading h2 { font-family: "Sora", sans-serif; font-size: 1.25rem; margin: 0 0 6px; letter-spacing: -.01em; }
+      .reading > p { margin: 0 0 16px; color: var(--ink-2); font-size: .97rem; }
+      .reading ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; }
+      .reading li { display: flex; gap: 11px; align-items: flex-start; font-size: .95rem; color: var(--ink-2); }
+      .reading li b { color: var(--ink); }
+      .reading .tick {
+        flex: none; width: 22px; height: 22px; margin-top: 1px; border-radius: 50%;
+        background: var(--berry); display: grid; place-items: center;
+      }
+
+      /* ---------- Visible Local banner ---------- */
+      .vl-banner { background: var(--banner-bg); color: #fff; padding: 30px 0; }
+      .vl-banner-in { display: flex; align-items: center; gap: 18px 24px; flex-wrap: wrap; }
+      .vl-banner .vl-text { flex: 1 1 320px; min-width: 0; }
+      .vl-banner h2 { font-family: "Sora", sans-serif; font-size: 1.35rem; font-weight: 700; margin: 0 0 6px; letter-spacing: -.01em; }
+      .vl-banner p { margin: 0; color: rgba(255,255,255,.86); font-size: .97rem; max-width: 52ch; }
+      .vl-btn {
+        flex: none;
+        display: inline-flex; align-items: center; justify-content: center;
+        font-family: "Sora", sans-serif; font-weight: 700; font-size: 1.02rem;
+        text-decoration: none; text-align: center;
+        background: #fff; color: var(--banner-bg);
+        padding: 15px 22px; min-height: 56px; border-radius: 14px;
+        box-shadow: 0 10px 24px -12px rgba(0,0,0,.45);
+        transition: transform .1s ease, background .15s ease;
+      }
+      .vl-btn:hover { background: var(--pink-bg); }
+      .vl-btn:active { transform: scale(.985); }
+      @media (max-width: 620px) { .vl-btn { width: 100%; } }
+
+      /* ---------- Follow ---------- */
+      .follow { padding: 26px 0 6px; }
+      a.btn {
+        display: flex; align-items: center; gap: 14px;
+        text-decoration: none; border-radius: 16px; padding: 16px 18px; min-height: 64px;
+        border: 1.5px solid var(--line-strong); background: var(--surface); color: var(--ink);
+        box-shadow: var(--shadow);
+      }
+      a.btn .btn-main { font-family: "Sora", sans-serif; font-weight: 700; font-size: 1rem; display: block; }
+      a.btn .btn-sub { font-size: .85rem; color: var(--muted); display: block; margin-top: 1px; }
+
+      footer { padding: 26px 0 40px; }
+      footer .rule { height: 1px; background: var(--line); margin-bottom: 18px; }
+      footer p { margin: 0; font-size: .88rem; color: var(--muted); }
+      footer a { font-weight: 600; }
+
+      .sr-only {
+        position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
+        overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0;
+      }
+      @media (max-width: 480px) {
+        .card { padding: 18px 16px 16px; }
+        .card-top { gap: 11px; }
+        .card-num { width: 44px; height: 44px; font-size: 1.3rem; border-radius: 12px; }
+        .tag { font-size: .66rem; padding: 4px 8px; }
+        .hero { padding-top: 36px; }
+      }
+    </style>
+  </head>
+  <body>
+
+    <header class="hero">
+      <div class="wrap">
+        <h1>Can an AI agent <span class="accent">use your website?</span></h1>
+        <p class="lede">More people now send an AI agent to a website instead of opening it themselves: to book, to buy, to check a price. If the agent gets stuck, that visitor is gone and you never hear about it. <strong>These five prompts run the check for you.</strong></p>
+
+        <ol class="steps">
+          <li><span class="n" aria-hidden="true">1</span><span><b>Copy a prompt</b> with the button under it. No selecting text by hand.</span></li>
+          <li><span class="n" aria-hidden="true">2</span><span><b>Type your website address below</b> first, and every prompt fills it in for you.</span></li>
+          <li><span class="n" aria-hidden="true">3</span><span><b>Paste it into an AI that can open websites</b>, like ChatGPT with browsing or another agent tool, and read where it got stuck.</span></li>
+        </ol>
+
+        <div class="filler">
+          <label for="site-input">Your website</label>
+          <p>Optional, but it saves editing every prompt by hand. Nothing is sent anywhere: the address is filled in right on this page.</p>
+          <div class="filler-row">
+            <input id="site-input" type="text" inputmode="url" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="e.g. yoursite.com" aria-describedby="site-status" />
+          </div>
+          <p class="status" id="site-status" role="status">Right now the prompts say [your website]. Type yours and they update.</p>
+          <button class="copy-all" id="copy-all" type="button">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+            <span class="copy-all-label">Copy all 5 prompts at once</span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <section class="vl-banner" aria-labelledby="vl-h-top">
+      <div class="wrap vl-banner-in">
+        <div class="vl-text">
+          <h2 id="vl-h-top">Or skip the prompts entirely</h2>
+          <p>The free AI visibility check in Visible Local shows how AI agents and chatbots describe your business, with no copy-pasting at all.</p>
+        </div>
+        <a class="vl-btn" href="https://visible-local-ai.vercel.app" target="_blank" rel="noopener">Free check in Visible Local</a>
+      </div>
+    </section>
+
+    <main>
+      <div class="wrap">
+
+        <div class="group-head">
+          <h2>From the video</h2>
+          <span class="rule" aria-hidden="true"></span>
+          <span class="count">Prompts 1–3</span>
+        </div>
+
+        <article class="card" data-num="1" data-title="Test it">
+          <div class="card-top">
+            <div class="card-num" aria-hidden="true">1</div>
+            <div class="card-title">
+              <h3>Test it</h3>
+              <p>Can an agent get all the way to booking a call with you?</p>
+            </div>
+            <span class="tag">From the video</span>
+          </div>
+          <div class="prompt-box">
+            <p class="prompt-text">Go to <span class="site-slot">[your website]</span> and try to book a call with me. Stop before entering any personal info. Tell me everywhere you got stuck along the way.</p>
+          </div>
+          <button class="copy-btn" type="button">
+            <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+            <span class="btn-label">Copy prompt</span>
+          </button>
+        </article>
+
+        <article class="card" data-num="2" data-title="Don't block agents">
+          <div class="card-top">
+            <div class="card-num" aria-hidden="true">2</div>
+            <div class="card-title">
+              <h3>Don&rsquo;t block agents</h3>
+              <p>Does anything stop an agent before it even gets in?</p>
+            </div>
+            <span class="tag">From the video</span>
+          </div>
+          <div class="prompt-box">
+            <p class="prompt-text">Go to <span class="site-slot">[your website]</span>. Tell me if you were able to get onto the site, or if anything blocked you from getting in.</p>
+          </div>
+          <button class="copy-btn" type="button">
+            <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+            <span class="btn-label">Copy prompt</span>
+          </button>
+        </article>
+
+        <article class="card" data-num="3" data-title="Show prices + stock">
+          <div class="card-top">
+            <div class="card-num" aria-hidden="true">3</div>
+            <div class="card-title">
+              <h3>Show prices + stock</h3>
+              <p>Can an agent read what you sell, what it costs, and how to reach you?</p>
+            </div>
+            <span class="tag">From the video</span>
+          </div>
+          <div class="prompt-box">
+            <p class="prompt-text">Go to <span class="site-slot">[your website]</span>. Tell me if you can see my services, prices and how to contact me in plain text, and whether you hit a login or a CAPTCHA at any point.</p>
+          </div>
+          <button class="copy-btn" type="button">
+            <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+            <span class="btn-label">Copy prompt</span>
+          </button>
+        </article>
+
+        <div class="group-head" style="margin-top:34px;">
+          <h2>Two bonus checks</h2>
+          <span class="rule" aria-hidden="true"></span>
+          <span class="count">Prompts 4–5</span>
+        </div>
+
+        <article class="card bonus" data-num="4" data-title="Claim it in ChatGPT">
+          <div class="card-top">
+            <div class="card-num" aria-hidden="true">4</div>
+            <div class="card-title">
+              <h3>Claim it in ChatGPT</h3>
+              <p>What does AI already say about your business, and where did it get it?</p>
+            </div>
+            <span class="tag bonus">Bonus</span>
+          </div>
+          <div class="prompt-box">
+            <p class="prompt-text">What do you know about the business at <span class="site-slot">[your website]</span>? List its services, prices, location and contact info, and tell me where you got each fact.</p>
+          </div>
+          <button class="copy-btn" type="button">
+            <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+            <span class="btn-label">Copy prompt</span>
+          </button>
+        </article>
+
+        <article class="card bonus" data-num="5" data-title="Check your competitors">
+          <div class="card-top">
+            <div class="card-num" aria-hidden="true">5</div>
+            <div class="card-title">
+              <h3>Check your competitors</h3>
+              <p>When AI recommends businesses like yours, are you on the list?</p>
+            </div>
+            <span class="tag bonus">Bonus</span>
+          </div>
+          <div class="prompt-box">
+            <p class="prompt-text">I&rsquo;m looking for a business like <span class="site-slot">[your website]</span> in Los Angeles. Who would you recommend and why? Is <span class="site-slot">[your website]</span> on your list?</p>
+          </div>
+          <p class="card-note">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/></svg>
+            <span>Not in Los Angeles? Change the city in the prompt to your own before you paste it.</span>
+          </p>
+          <button class="copy-btn" type="button">
+            <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+            <span class="btn-label">Copy prompt</span>
+          </button>
+        </article>
+
+        <section class="reading" aria-labelledby="reading-h">
+          <h2 id="reading-h">How to read the answers</h2>
+          <p>An agent that finishes without trouble means your site already works for AI visitors. Every place it stops is a fix worth making:</p>
+          <ul>
+            <li><span class="tick" aria-hidden="true"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span><span><b>It got stuck or gave up</b> — that step probably needs a plainer link, a button with real text, or one less pop-up in the way.</span></li>
+            <li><span class="tick" aria-hidden="true"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span><span><b>It hit a login or a CAPTCHA</b> — agents cannot pass those. Anything public, like prices, should be readable without one.</span></li>
+            <li><span class="tick" aria-hidden="true"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span><span><b>Its facts about you are wrong or missing</b> — put your services, prices, location and contact details in plain text on the site, so AI repeats them correctly.</span></li>
+            <li><span class="tick" aria-hidden="true"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span><span><b>You are not on its recommendation list</b> — competitors with clearer, easier-to-read sites get named instead. That gap is fixable.</span></li>
+          </ul>
+        </section>
+
+      </div>
+    </main>
+
+    <section class="vl-banner" aria-labelledby="vl-h-bottom">
+      <div class="wrap vl-banner-in">
+        <div class="vl-text">
+          <h2 id="vl-h-bottom">Want the short version, checked for you?</h2>
+          <p>Run the free AI visibility check in Visible Local and see how AI agents and chatbots describe your business, without pasting a single prompt.</p>
+        </div>
+        <a class="vl-btn" href="https://visible-local-ai.vercel.app" target="_blank" rel="noopener">Free check in Visible Local</a>
+      </div>
+    </section>
+
+    <div class="follow">
+      <div class="wrap">
+        <a class="btn" href="https://www.instagram.com/tech.with.anya" target="_blank" rel="noopener">
+          <span>
+            <span class="btn-main">Follow @tech.with.anya</span>
+            <span class="btn-sub">AI claims, checked against real research</span>
+          </span>
+        </a>
+      </div>
+    </div>
+
+    <footer>
+      <div class="wrap">
+        <div class="rule" aria-hidden="true"></div>
+        <p>Prompts by Anya Lazarenko · <a href="https://anyalazarenko.com" target="_blank" rel="noopener">anyalazarenko.com</a> · From the Agent-Ready video series on <a href="https://www.instagram.com/tech.with.anya" target="_blank" rel="noopener">Instagram</a>.</p>
+      </div>
+    </footer>
+
+    <p class="sr-only" aria-live="polite" id="live-status"></p>
+
+    <script>
+      (function () {
+        var PLACEHOLDER = "[your website]";
+        var input = document.getElementById("site-input");
+        var status = document.getElementById("site-status");
+        var live = document.getElementById("live-status");
+        var slots = Array.prototype.slice.call(document.querySelectorAll(".site-slot"));
+
+        function currentSite() {
+          var v = (input.value || "").trim();
+          return v || PLACEHOLDER;
+        }
+
+        function refreshSlots() {
+          var site = currentSite();
+          slots.forEach(function (s) { s.textContent = site; });
+          if (site === PLACEHOLDER) {
+            status.textContent = "Right now the prompts say [your website]. Type yours and they update.";
+            status.classList.remove("filled");
+          } else {
+            status.textContent = "Done: every prompt below now uses " + site + ", including when you copy.";
+            status.classList.add("filled");
+          }
+        }
+        input.addEventListener("input", refreshSlots);
+
+        function copyText(text, done) {
+          function fallback() {
+            var ta = document.createElement("textarea");
+            ta.value = text;
+            ta.setAttribute("readonly", "");
+            ta.style.position = "fixed";
+            ta.style.top = "-9999px";
+            ta.style.opacity = "0";
+            document.body.appendChild(ta);
+            ta.select();
+            ta.setSelectionRange(0, ta.value.length);
+            var ok = false;
+            try { ok = document.execCommand("copy"); } catch (e) { ok = false; }
+            document.body.removeChild(ta);
+            done(ok);
+          }
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(text).then(function () { done(true); }, fallback);
+          } else {
+            fallback();
+          }
+        }
+
+        function flash(btn, labelEl, okText, failText) {
+          var original = labelEl.textContent;
+          btn.classList.add("copied");
+          labelEl.textContent = okText;
+          setTimeout(function () {
+            btn.classList.remove("copied");
+            labelEl.textContent = original;
+          }, 2200);
+          live.textContent = okText;
+          if (failText) { /* reserved for future use */ }
+        }
+
+        document.querySelectorAll(".card").forEach(function (card) {
+          var btn = card.querySelector(".copy-btn");
+          var label = btn.querySelector(".btn-label");
+          var text = card.querySelector(".prompt-text");
+          var title = card.getAttribute("data-title");
+          btn.addEventListener("click", function () {
+            copyText(text.textContent.replace(/\s+/g, " ").trim(), function (ok) {
+              if (ok) {
+                flash(btn, label, "Copied \u2713", null);
+                live.textContent = "Prompt \u201C" + title + "\u201D copied.";
+              } else {
+                label.textContent = "Press and hold the text to copy";
+                setTimeout(function () { label.textContent = "Copy prompt"; }, 2600);
+              }
+            });
+          });
+        });
+
+        var copyAll = document.getElementById("copy-all");
+        var copyAllLabel = copyAll.querySelector(".copy-all-label");
+        copyAll.addEventListener("click", function () {
+          var parts = [];
+          document.querySelectorAll(".card").forEach(function (card) {
+            var n = card.getAttribute("data-num");
+            var t = card.getAttribute("data-title");
+            var body = card.querySelector(".prompt-text").textContent.replace(/\s+/g, " ").trim();
+            parts.push(n + ". " + t + "\n" + body);
+          });
+          copyText(parts.join("\n\n"), function (ok) {
+            if (ok) {
+              flash(copyAll, copyAllLabel, "All 5 prompts copied \u2713", null);
+              live.textContent = "All 5 prompts copied.";
+            } else {
+              copyAllLabel.textContent = "Copy did not work here: use the button under each prompt";
+              setTimeout(function () { copyAllLabel.textContent = "Copy all 5 prompts at once"; }, 2600);
+            }
+          });
+        });
+      })();
+    </script>
+  </body>
+</html>
