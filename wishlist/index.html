@@ -89,12 +89,8 @@
   <h2>$35 to $40</h2>
   <div id="shelf-40"></div>
 
-  <h2>$75 to $100</h2>
-  <div id="shelf-100"></div>
-
   <h2>Always a good idea</h2>
   <div class="note"><b>A gift card</b> in any amount: Amazon, Zara, or Skims.</div>
-  <div class="note"><img src="img/glasses.jpg" alt="" style="width:100%;border-radius:8px;margin-bottom:10px"><b>The big one I am saving for:</b> the Gentle Monster x Google AI glasses (Android XR with Gemini), model GGS006 R15 in Dark Red, with clear lenses, $489, out December 10. <a class="buy" href="https://www.gentlemonster.com/us/en/item/S11005614/ggs006r15" target="_blank" rel="noopener">View on Gentle Monster</a><br>Want to chip in toward them? Cash in any amount is very welcome.</div>
 
   <p class="foot">Thank you!</p>
 </div>
@@ -104,21 +100,6 @@ const SUPABASE_URL = "https://kpwomrmcmbeaalibtzmv.supabase.co";
 const SUPABASE_KEY = "sb_publishable_7cvLn_YcdDLA7e0gnJE_sQ_kik8qM_P";
 
 const ITEMS = [
-  { id:"loreal-everpure-leave-in", shelf:"shelf-30",
-    name:"L'Oreal Paris EverPure 21-in-1 Leave-In Conditioner Spray",
-    desc:"Color care leave-in spray, 6.7 oz",
-    price:"~$10", img:"img/everpure.jpg",
-    link:"https://www.amazon.com/dp/B09HN5ZF8C" },
-  { id:"king-never-flinch", shelf:"shelf-30",
-    name:"Stephen King, \"Never Flinch\"",
-    desc:"The new novel, hardcover",
-    price:"~$16", img:"img/king.webp",
-    link:"https://www.amazon.com/s?k=never+flinch+stephen+king+hardcover" },
-  { id:"neewer-cm5", shelf:"shelf-30",
-    name:"Neewer CM5 Lavalier Microphones, 2-pack",
-    desc:"Wired lav mics, 3.5mm plug",
-    price:"$24", img:"img/neewer.jpg",
-    link:"https://www.amazon.com/dp/B0CV196ZCZ" },
   { id:"vt-reedle-shot-300", shelf:"shelf-30",
     name:"VT Reedle Shot 300",
     desc:"Spicule essence, 50 ml",
@@ -139,26 +120,11 @@ const ITEMS = [
     desc:"Removes metal buildup from hard water",
     price:"~$35", img:"img/metal-detox.jpg",
     link:"https://www.amazon.com/dp/B07BCCRWVT" },
-  { id:"k18-ph-shampoo", shelf:"shelf-40",
-    name:"K18 PEPTIDE PREP pH Maintenance Shampoo",
-    desc:"Gentle everyday shampoo",
-    price:"~$36", img:"img/k18-ph.jpg",
-    link:"https://www.amazon.com/s?k=k18+peptide+prep+ph+maintenance+shampoo" },
   { id:"k18-conditioner", shelf:"shelf-40",
     name:"K18 Damage Shield Protective Conditioner",
     desc:"Everyday protective conditioner",
     price:"~$39", img:"img/k18-cond.jpg",
-    link:"https://www.amazon.com/s?k=k18+damage+shield+protective+conditioner" },
-  { id:"k18-mask", shelf:"shelf-100",
-    name:"K18 Leave-In Molecular Repair Hair Mask",
-    desc:"The famous repair mask, 50 ml",
-    price:"$75", img:"img/k18.jpg",
-    link:"https://www.amazon.com/s?k=k18+leave-in+molecular+repair+hair+mask+50ml" },
-  { id:"bio-ionic-curling-iron", shelf:"shelf-100",
-    name:"Bio Ionic Long Barrel Curling Iron 1.25\"",
-    desc:"Extra-long barrel styling iron",
-    price:"$98", img:"img/bio-ionic.jpg",
-    link:"https://www.amazon.com/dp/B01J248HWM" }
+    link:"https://www.amazon.com/s?k=k18+damage+shield+protective+conditioner" }
 ];
 
 const headers = {
@@ -196,7 +162,7 @@ async function loadClaimed(){
 }
 
 function render(){
-  for(const shelfId of ["shelf-30","shelf-40","shelf-100"]){
+  for(const shelfId of ["shelf-30","shelf-40"]){
     document.getElementById(shelfId).innerHTML = "";
   }
   for(const item of ITEMS){
